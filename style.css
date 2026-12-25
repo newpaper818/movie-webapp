@@ -54,7 +54,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 358px;
+    width: 348px;
     max-width: 100%;
     margin: 0 auto 12px auto;
 }
@@ -74,15 +74,58 @@ body {
 .schedule-row-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     width: 100%;
 }
 
 .schedule-row-bottom {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     width: 100%;
+    padding: 2px 12px;
+}
+
+/* Reres mode: 4-column top row + bottom row with toggle & actions */
+body.mode-reres .movie-header-row {
+    width: 358px;
+}
+
+body.mode-reres .schedule-row {
+    width: 358px;
+    padding: 8px 4px;
+}
+
+body.mode-reres .schedule-row-top {
+    justify-content: space-between;
+}
+
+body.mode-reres .schedule-row-top .select-box {
+    margin-left: 0;
+}
+
+body.mode-reres .schedule-row-top .date-box {
+    width: 104px;
+}
+
+body.mode-reres .schedule-row-top .date-box span {
+    margin-left: 0;
+}
+
+body.mode-reres .schedule-row-top .time-box {
+    width: 62px;
+}
+
+body.mode-reres .schedule-row-top .people-box {
+    width: 48px;
+}
+
+body.mode-reres .schedule-row-top .seat-box {
+    width: 56px;
+}
+
+body.mode-reres .schedule-row-bottom {
+    justify-content: space-between;
     padding: 2px 0;
 }
 
@@ -198,10 +241,10 @@ body {
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-    width: 358px;
+    width: 348px;
     max-width: 100%;
     margin: 0 auto;
-    padding: 8px 4px;
+    padding: 6px 0 8px 0;
     gap: 2px;
     transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
@@ -225,17 +268,20 @@ body {
 }
 
 .date-box {
-    width: 104px;
+    width: 100px;
+    margin-left: 12px;
     flex-shrink: 0;
 }
 
 .time-box {
-    width: 62px;
+    width: 70px;
+    margin-left: 8px;
     flex-shrink: 0;
 }
 
 .people-box {
-    width: 48px;
+    width: 50px;
+    margin-left: 8px;
     flex-shrink: 0;
 }
 
@@ -268,10 +314,6 @@ body {
     text-overflow: ellipsis;
 }
 
-.select-box.date-box span {
-    margin-left: 0;
-}
-
 /* For date input to show placeholder */
 .select-box span.placeholder {
     color: var(--gray-text);
@@ -283,6 +325,10 @@ body {
     height: 24px;
     fill: var(--icon-color);
     flex-shrink: 0;
+}
+
+.schedule-icon {
+    margin-left: 12px;
 }
 
 .action-icon {
