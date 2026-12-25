@@ -54,12 +54,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
+    width: 358px;
+    max-width: 100%;
+    margin: 0 auto 12px auto;
 }
 
 .movie-header {
-    width: 316px;
-    flex-shrink: 0;
+    flex: 1;
+    width: auto;
+    min-width: 0;
     height: 48px;
     background-color: var(--box-bg);
     border-radius: 12px;
@@ -68,74 +71,14 @@ body {
     padding: 0 12px;
 }
 
-/* Wide header for Reres mode with 2-row schedule card */
-body.mode-reres .movie-header-row {
-    width: 358px;
-    max-width: 100%;
-    margin: 0 auto 12px auto;
-}
-
-body.mode-reres .movie-header {
-    flex: 1;
-    width: auto;
-    min-width: 0;
-}
-
-body.mode-reres .schedule-list {
-    gap: 0;
-}
-
-body.mode-reres .schedule-row {
-    flex-direction: column;
-    align-items: stretch;
-    width: 358px;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 8px 4px;
-    gap: 2px;
-}
-
-body.mode-reres .schedule-row + .schedule-row {
-    border-top: 1px solid rgba(159, 159, 159, 0.25);
-}
-
-body.mode-reres .schedule-row.dragging {
-    border-top-color: transparent;
-}
-
-body.mode-reres .schedule-row-top {
+.schedule-row-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
 }
 
-body.mode-reres .schedule-row-top .select-box {
-    height: 40px;
-    margin-left: 0;
-}
-
-body.mode-reres .schedule-row-top .date-box {
-    width: 104px;
-}
-
-body.mode-reres .schedule-row-top .date-box span {
-    margin-left: 0;
-}
-
-body.mode-reres .schedule-row-top .time-box {
-    width: 62px;
-}
-
-body.mode-reres .schedule-row-top .people-box {
-    width: 48px;
-}
-
-body.mode-reres .schedule-row-top .seat-box {
-    width: 56px;
-}
-
-body.mode-reres .schedule-row-bottom {
+.schedule-row-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -143,14 +86,14 @@ body.mode-reres .schedule-row-bottom {
     padding: 2px 0;
 }
 
-body.mode-reres .schedule-row-actions {
+.schedule-row-actions {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-body.mode-reres .schedule-row-actions .action-icon.btn-delete,
-body.mode-reres .schedule-row-actions .action-icon.btn-drag {
+.schedule-row-actions .action-icon.btn-delete,
+.schedule-row-actions .action-icon.btn-drag {
     margin-left: 0;
 }
 
@@ -247,49 +190,58 @@ body.mode-reres .schedule-row-actions .action-icon.btn-drag {
 .schedule-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0;
 }
 
 .schedule-row {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     justify-content: center;
+    width: 358px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px 4px;
+    gap: 2px;
     transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
+.schedule-row + .schedule-row {
+    border-top: 1px solid rgba(159, 159, 159, 0.25);
+}
+
+.schedule-row.dragging {
+    border-top-color: transparent;
+}
+
 .select-box {
-    height: 48px;
-    /* background-color: var(--box-bg); */
+    height: 40px;
     border-radius: 12px;
     display: flex;
     align-items: center;
-    padding: 0 0px;
+    padding: 0;
     position: relative;
     cursor: pointer;
 }
 
 .date-box {
-    width: 100px;
-    margin-left: 12px;
+    width: 104px;
     flex-shrink: 0;
 }
 
 .time-box {
-    width: 70px;
+    width: 62px;
     flex-shrink: 0;
-    margin-left: 8px;
 }
 
 .people-box {
-    width: 50px;
+    width: 48px;
     flex-shrink: 0;
-    margin-left: 8px;
 }
 
 .seat-box {
-    width: 50px;
+    width: 56px;
     flex-shrink: 0;
-    margin-left: 8px;
     cursor: text;
 }
 
@@ -316,6 +268,10 @@ body.mode-reres .schedule-row-actions .action-icon.btn-drag {
     text-overflow: ellipsis;
 }
 
+.select-box.date-box span {
+    margin-left: 0;
+}
+
 /* For date input to show placeholder */
 .select-box span.placeholder {
     color: var(--gray-text);
@@ -327,10 +283,6 @@ body.mode-reres .schedule-row-actions .action-icon.btn-drag {
     height: 24px;
     fill: var(--icon-color);
     flex-shrink: 0;
-}
-
-.schedule-icon {
-    margin-left: 12px;
 }
 
 .action-icon {
