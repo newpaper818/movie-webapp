@@ -137,13 +137,24 @@ function renderState() {
                 row.className = 'schedule-row';
                 row.dataset.scheduleIdx = scheduleIdx;
 
+                let topContainer = row;
+                let bottomContainer = null;
+                if (mode === 'reres') {
+                    topContainer = document.createElement('div');
+                    topContainer.className = 'schedule-row-top';
+                    row.appendChild(topContainer);
+
+                    bottomContainer = document.createElement('div');
+                    bottomContainer.className = 'schedule-row-bottom';
+                }
+
                 // --- Calendar Clock Icon (Only in Res mode) ---
                 if (mode !== 'reres') {
                     const calendarClockIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
                     calendarClockIcon.setAttribute('class', 'icon schedule-icon');
                     calendarClockIcon.setAttribute('viewBox', '0 -960 960 960');
                     calendarClockIcon.innerHTML = `<path d="M200-640h560v-80H200v80Zm0 0v-80 80Zm0 560q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v187q0 17-11.5 28.5T800-493q-17 0-28.5-11.5T760-533v-27H200v400h232q17 0 28.5 11.5T472-120q0 17-11.5 28.5T432-80H200Zm378.5-18.5Q520-157 520-240t58.5-141.5Q637-440 720-440t141.5 58.5Q920-323 920-240T861.5-98.5Q803-40 720-40T578.5-98.5ZM740-248v-92q0-8-6-14t-14-6q-8 0-14 6t-6 14v91q0 8 3 15.5t9 13.5l61 61q6 6 14 6t14-6q6-6 6-14t-6-14l-61-61Z"/>`;
-                    row.appendChild(calendarClockIcon);
+                    topContainer.appendChild(calendarClockIcon);
                 }
 
                 // --- Date Box ---
@@ -160,7 +171,7 @@ function renderState() {
                     e.stopPropagation();
                     openCalendar(movieIdx, scheduleIdx, dateBox);
                 });
-                row.appendChild(dateBox);
+                topContainer.appendChild(dateBox);
 
                 // --- Time Box (with native hidden select) ---
                 const timeBox = document.createElement('div');
@@ -199,7 +210,7 @@ function renderState() {
                     renderState();
                 });
                 timeBox.appendChild(timeSelect);
-                row.appendChild(timeBox);
+                topContainer.appendChild(timeBox);
 
                 // --- People Box (with native hidden select) ---
                 const peopleBox = document.createElement('div');
@@ -229,7 +240,7 @@ function renderState() {
                     renderState();
                 });
                 peopleBox.appendChild(peopleSelect);
-                row.appendChild(peopleBox);
+                topContainer.appendChild(peopleBox);
 
                 // --- [NEW] Seat Box (Only in Reres mode) ---
                 if (mode === 'reres') {
@@ -247,7 +258,7 @@ function renderState() {
                     });
                     
                     seatBox.appendChild(seatInput);
-                    row.appendChild(seatBox);
+                    topContainer.appendChild(seatBox);
                 }
 
                 // --- Delete Schedule Button (X) SVG (close_24dp) ---
@@ -262,7 +273,6 @@ function renderState() {
                     movie.date_time.splice(scheduleIdx, 1);
                     renderState();
                 });
-                row.appendChild(btnDeleteSchedule);
 
                 // --- Drag Handle Button (drag_handle_24dp) ---
                 const btnDrag = document.createElement('div');
@@ -374,7 +384,44 @@ function renderState() {
                     btnDrag.addEventListener('pointercancel', cleanup);
                     btnDrag.addEventListener('lostpointercapture', cleanup);
                 });
-                row.appendChild(btnDrag);
+
+                if (mode === 'reres' && bottomContainer) {
+                    const waitToggle = document.createElement('label');
+                    waitToggle.className = 'wait-toggle';
+
+                    const waitCheckbox = document.createElement('input');
+                    waitCheckbox.type = 'checkbox';
+                    waitCheckbox.setAttribute('role', 'switch');
+                    waitCheckbox.className = 'wait-switch-input';
+                    waitCheckbox.checked = Boolean(schedule.manual_pay_wait);
+                    waitCheckbox.addEventListener('change', (e) => {
+                        schedule.manual_pay_wait = e.target.checked;
+                    });
+
+                    const waitTrack = document.createElement('span');
+                    waitTrack.className = 'wait-switch-track';
+                    waitTrack.setAttribute('aria-hidden', 'true');
+
+                    const waitLabel = document.createElement('span');
+                    waitLabel.className = 'wait-toggle-label';
+                    waitLabel.textContent = '수동결제';
+
+                    waitToggle.appendChild(waitCheckbox);
+                    waitToggle.appendChild(waitTrack);
+                    waitToggle.appendChild(waitLabel);
+                    bottomContainer.appendChild(waitToggle);
+
+                    const actionsWrap = document.createElement('div');
+                    actionsWrap.className = 'schedule-row-actions';
+                    actionsWrap.appendChild(btnDeleteSchedule);
+                    actionsWrap.appendChild(btnDrag);
+                    bottomContainer.appendChild(actionsWrap);
+
+                    row.appendChild(bottomContainer);
+                } else {
+                    row.appendChild(btnDeleteSchedule);
+                    row.appendChild(btnDrag);
+                }
 
                 scheduleList.appendChild(row);
             });
@@ -403,6 +450,7 @@ function renderState() {
                     time: "21:00",
                     people: 2,
                     last_seat: "C5",
+                    manual_pay_wait: false,
                     link: ""
                 });
             } else {
@@ -588,6 +636,7 @@ document.getElementById('btn-save-action').addEventListener('click', () => {
                         dt.time = `${dt.time.toString().padStart(2, '0')}:00`;
                     }
                     dt.last_seat = (dt.last_seat || '').trim();
+                    dt.manual_pay_wait = Boolean(dt.manual_pay_wait);
                     dt.link = dt.link || "";
                 } else {
                     dt.start = false;

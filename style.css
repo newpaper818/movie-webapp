@@ -68,14 +68,164 @@ body {
     padding: 0 12px;
 }
 
-/* Wide header for Reres mode with seat box */
-body.mode-reres .movie-header {
-    width: 326px;
-    max-width: calc(100% - 40px);
+/* Wide header for Reres mode with 2-row schedule card */
+body.mode-reres .movie-header-row {
+    width: 358px;
+    max-width: 100%;
+    margin: 0 auto 12px auto;
 }
 
-body.mode-reres .schedule-row .date-box {
+body.mode-reres .movie-header {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+body.mode-reres .schedule-list {
+    gap: 0;
+}
+
+body.mode-reres .schedule-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 358px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px 4px;
+    gap: 2px;
+}
+
+body.mode-reres .schedule-row + .schedule-row {
+    border-top: 1px solid rgba(159, 159, 159, 0.25);
+}
+
+body.mode-reres .schedule-row.dragging {
+    border-top-color: transparent;
+}
+
+body.mode-reres .schedule-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+body.mode-reres .schedule-row-top .select-box {
+    height: 40px;
     margin-left: 0;
+}
+
+body.mode-reres .schedule-row-top .date-box {
+    width: 104px;
+}
+
+body.mode-reres .schedule-row-top .date-box span {
+    margin-left: 0;
+}
+
+body.mode-reres .schedule-row-top .time-box {
+    width: 62px;
+}
+
+body.mode-reres .schedule-row-top .people-box {
+    width: 48px;
+}
+
+body.mode-reres .schedule-row-top .seat-box {
+    width: 56px;
+}
+
+body.mode-reres .schedule-row-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 2px 0;
+}
+
+body.mode-reres .schedule-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body.mode-reres .schedule-row-actions .action-icon.btn-delete,
+body.mode-reres .schedule-row-actions .action-icon.btn-drag {
+    margin-left: 0;
+}
+
+.wait-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+}
+
+.wait-switch-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+}
+
+.wait-switch-track {
+    width: 38px;
+    height: 22px;
+    border-radius: 999px;
+    background-color: rgba(159, 159, 159, 0.45);
+    position: relative;
+    flex-shrink: 0;
+    transition: background-color 0.18s ease;
+}
+
+.wait-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.18s ease;
+}
+
+.wait-switch-input:checked + .wait-switch-track {
+    background-color: var(--button-save-bg);
+}
+
+.wait-switch-input:checked + .wait-switch-track::after {
+    transform: translateX(16px);
+}
+
+.wait-switch-input:focus-visible + .wait-switch-track {
+    outline: 2px solid var(--button-save-bg);
+    outline-offset: 2px;
+}
+
+.wait-toggle-label {
+    font-size: 13px;
+    color: var(--gray-text);
+    transition: color 0.18s ease;
+}
+
+.wait-switch-input:checked ~ .wait-toggle-label {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wait-switch-track,
+    .wait-switch-track::after,
+    .wait-toggle-label {
+        transition: none;
+    }
 }
 
 .movie-title-input {
